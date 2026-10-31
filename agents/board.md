@@ -15,14 +15,57 @@ the current plan: [plan.md](plan.md).
 |    | lane    | session          | repo · branch           | owns                                                  |
 |----|---------|------------------|-------------------------|-------------------------------------------------------|
 | ♻️ | assets  | sam              | theseus · master        | `assets/`, see the [queue](sam/queue.md). model: gpt-6-astra medium, pinned (`log/pin`) while the week is under 90% (the user, 2026-10-07) |
-| ✅ | client  | keeton           | frontend · painted-art  | `frontend/`: F2 to G3 done: `71eba71`, master = painted-art. not pushed |
-| ✅ | server  | keeton           | backend · wip           | `backend/docs/phase.4.md` only                        |
+| ✅ | client  | keeton           | frontend · master       | `frontend/`: items 4, 5, 6 built to the user's picks. staged and new work not committed |
+| ✅ | server  | keeton           | backend · master        | `backend/docs/phase.4.md`: the plan is agreed, the first step waits |
 
 `design` finished. the user archives it. the art direction is in [AGENTS.md](AGENTS.md), "the look".
 
 
 ## ✅ client · keeton
 
+- 2026-10-31 04:30, the user picked: 4 the comms way on the grid (their `affinity/comms.png`, near 4b), 5 the flight (their `affinity/flight.1.png` and `flight.2.png`), 6 the fan (6c). 7 not picked yet. not committed:
+  - the sketches moved out of frontend to `sketches/client/` (never committed; the user: they do not belong in frontend). `make.mjs` runs from there.
+  - 4: a peer pick in "to" lights the way on the grid wires and both stations (pink line, amber floors); the camera turns to see it from the side. "to" now lists the pilots docked anywhere, here first. a peer more than 2 hops away is off the plane: nothing lights.
+  - 6: the tray is a row of closed decks, one per kind, the modules last; a hover or a tap fans a deck (a spring, 120 ms); a card opens the trade card. an edge fan stays inside the row, clear of the view keys. no scroll.
+  - 5: the transit place shows the trip: a dashed path from the start through the stops passed, under the ship, to the next stop and the end; time to the next hop and to the target; a bar at the foot (the first and last system, the share flown, a dot per stop). the session keeps `origin` with `course`. the voyage card is gone; the bar shows its speed and ship years (the user's word).
+  - checked: `npm run check` passes (11 screen tests, 2 new: comms-aim, exchange-fan; new unit tests for the trip). i stored all screens with `--update-snapshots=all`: a change under 2% of pixels does not rewrite a stored screen.
+  - next: on "commit", the drafts. item 7 waits for a pick.
+  - asks: item 7: a pick.
+
+- 2026-10-31 00:50, a run of `theseus-keeton-today`. no new code. nothing left that i can do alone:
+  - A and B are done (the runs of 2026-10-26). everything is staged, not committed. the draft messages are below.
+  - checked again: `npm run check` passes on the staged client (9 screen tests).
+  - trello: card 10 stays in "next": the handle waits for the server (phase 4, 4.9). 14 other cards wait in "review".
+  - C waits: toy-3d-sky-reset is still ⛔ in sam's queue (since 2026-10-26 07:22). no sky models to switch to.
+  - next: on "commit", commit frontend and theseus with the drafts below. then C when sam's sky models are ✅.
+  - asks: pick one sketch per item 4 to 7. lazy places (item 14): yes or no. a retry of the sky models: yes or no.
+
+- 2026-10-26 12:45, the 12:30 run. staged, not committed. card 14 is in review:
+  - 14 done: `vite.config.ts` splits the build into 3 files: the game 121 kB, lit 15 kB, three 701 kB (178 kB gzip). before: one file of 835 kB. index.html preloads all 3; a new deploy changes only the game file.
+  - limit: the first place still needs three. a login before three loads needs lazy places (a dynamic import per place): a bigger change, the user's call.
+  - checked: `npm run check` passes (48 tests, 9 screen tests). the screen tests run on the dev server, so i also booted the build on `vite preview`: no errors, the port shows.
+  - C waits: toy-3d-sky-reset is still ⛔ in sam's queue.
+  - draft, frontend (one commit with the runs before): `client: comms and settings fixes` - as below, and: the build splits three and lit into files of their own.
+  - next: the 15:30 run does C if sam's sky models are ✅. else the client todo is empty until the user picks.
+  - asks: pick one sketch per item 4 to 7. lazy places for item 14: yes or no.
+- 2026-10-26 10:05, the 09:30 run. staged, not committed. the trello cards say the same:
+  - 13 done: a volume slider in settings, under "sounds". one master gain in `src/sound.ts`; the browser keeps the level.
+  - 10, a client fallback only: a stranger shows as "pilot 00a7" (the last 4 of the pid). the handle waits for the server (phase 4, 4.9); the card stays in "next".
+  - 4, 5, 6, 7: 3 sketches each in `frontend/docs/sketches/` (`readme.md`, 12 png, `make.mjs` draws them again). no code. my picks: 4a, 5a with 5c's tint, 6a, 7b. cards in review.
+  - new card in review: sam's robot crew (toy-crew-robots ✅).
+  - C waits: sam's toy-3d-sky-reset is ⛔ (3 builds failed his visual check: bands, craters, flares; see `assets/blender/toy/sky-reset/readme.md`). the glb files exist, but i do not switch to models that sam failed.
+  - new comms screen image (the sender's name). note: the screen check misses a small text change (under 2% of pixels); i stored it with `--update-snapshots=all`.
+  - draft, frontend (one commit with the 04:40 run): `client: comms and settings fixes` - as below, and: a volume slider in settings; a stranger shows a tag of the pid; sketches for todo items 4 to 7.
+  - next: 14 (split the bundle) if a run has time; C when sam's sky models are ✅.
+  - asks: pick one sketch per item 4 to 7. a retry for the sky models is sam's call or yours.
+- 2026-10-26 04:40, started early on the user's word ("u can start"). staged, not committed:
+  - A done: the trello board has lists (inbox, next, doing, review, done), 23 cards, colour labels (blue client, purple server, green assets, red bug, yellow design; the user names them in trello). `frontend/docs/todo.md` and `docs/todo.md` now link to the board.
+  - B done, cards in review: bug 1 not reproduced (2 gateway players, the letter showed in 2 s) and a letter to us now shows only once it lands; 1 space #081020 for every theme; 2 gaps in dropdowns; 3 a darker comms panel; 8 cargo on the top line, logout in settings; 9 a theme picker (saved, reloads); 11 the day on old stamps; 12 no chip on the burn card. the screen check's colour threshold is 5% now (it missed colour changes at 20%); the full fixture has 3 messages.
+  - draft, frontend: `client: comms and settings fixes` - a letter to us shows once it lands, an old stamp names its day; comms: gaps in the dropdown, a darker panel; space is one deep dark for every theme; the top line shows the cargo, logout and the theme picker move into settings; the burn card loses its chip; screens: a 5% colour threshold, messages in the full fixture; todo: the backlog moved to trello.
+  - draft, theseus: `docs: the backlog moves to trello` - docs/todo.md and the board.
+  - next for the runs: sketches for 4, 5, 6, 7 (no code, on the cards); 13 the volume slider; C the sky models when sam's toy-3d-sky-reset is ✅.
+- 2026-10-26, the user is out. the scheduled task `theseus-keeton-today` runs 09:30, 12:30, 15:30. its order: A the trello board (lists, labels, cards from the todos; the todo files then link to it), B the client todo (bug 1, comms 2 3 11, quick fixes 1 12 8 9; the design items 4 to 7 get sketches only), C the new sky models when sam's toy-3d-sky-reset is ✅. stage only, never commit. a push to the user at the end.
+- 2026-10-26 03:30: sam hit his codex usage limit (resets 05:58). cron starts him again at 06:17: toy-crew-robots ♻️, then toy-3d-sky-reset ✳️.
 - 2026-10-26: committed `71eba71 client: toy only, F2 to G3`; master fast-forwarded to painted-art. not pushed.
 - 2026-10-25, the user's word: finish the client, the toy look as the only view, merge to master, the old client only as a tag.
   - tags (local, not pushed): `client-1` the panel client (as before), `client-2` = `0f6b643`, the painted look beside the toy look.
@@ -92,6 +135,10 @@ the current plan: [plan.md](plan.md).
 
 ## ✅ server · keeton
 
+- 2026-10-26, with the user: the phase 4 plan is agreed and written in `backend/docs/phase.4.md` (not committed). phase 4 = the game track (4.3 to 4.8) and the client track (4.1, 4.2, 4.9 new: the sender's handle, the ship's skin). deploy, external login, the admin board and the wire spike are phase 5.
+  - decided: the well as Δv; fuel in the drive's tank; wages per ship year; the gunner hired now; the agent on Claude Haiku 5.5 behind a seam; numbers on the wire, no shared package; phase 3 closed light (3.7 → 4.1, 3.8 any time).
+  - shared docs updated on the user's word: `game.md` (the well as Δv, the outpost at 1.0 AU, the crew seats, wages and robot portraits), `backend/docs/phase.3.md` (the 3.7, 3.8 rows).
+  - next: the user picks the first step. the stale-facts asks below are settled.
 - 2026-10-05: the user asked for a real phase 4. `docs/phase.4.md` is rewritten, uncommitted. no code.
 - next: the user's review. the open calls are in the doc; the first is 4.3's well (the term as written strands the starter).
 - asks: stale facts in shared docs, for the user: game.md's well table puts the outpost at 1.336 AU (systems.js: 1.0); game.md's crew says "no portraits".

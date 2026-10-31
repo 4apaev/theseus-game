@@ -222,10 +222,15 @@ map today. Sol Outpost to a station at 0.05 AU is a 1.29 AU hop, which
 is shorter than Mars to Ganymede. physically it is the most expensive
 address in the game.
 
-one term repairs this. effective acceleration becomes `a - GM/r²`.
+**decided, the user, 2026-10-26: the well as ΔV.** a ship pays the
+difference of the orbit speeds, `v(r) = √(GM/r)`: a leg adds
+`|v(from) - v(to)|`. for these orbits that is within 5% of a hohmann
+transfer. fuel (phase 4, step 4.6) prices the ΔV, and the tank sets
+what is impossible. see [phase.4.md](../backend/docs/phase.4.md) step 4.3
+and [ΔV.md](ΔV.md) for the numbers.
 
-**open:** as written, this term strands the starter at its home port.
-[ΔV.md](ΔV.md) has the numbers, and it recommends the well as ΔV.
+the first idea was an effective acceleration of `a - GM/r²`. it treats a
+ship as if it hovers, and it strands the starter at its home port.
 
 solar gravity against the starter ship, which pushes 0.002 m/s²:
 
@@ -234,7 +239,7 @@ solar gravity against the starter ship, which pushes 0.002 m/s²:
 | 0.05 AU | 2.37 m/s² | 1185x |
 | 0.2 AU | 0.148 | 74x |
 | 0.387 AU, Mercury | 0.0396 | 20x |
-| 1.336 AU, the Outpost | 0.0033 | 1.7x |
+| 1.0 AU, the Outpost | 0.0059 | 3x |
 | 5.2 AU, Ganymede | 0.00022 | 0.1x |
 
 the radius where the star pulls as hard as the ship pushes:
@@ -246,8 +251,10 @@ the radius where the star pulls as hard as the ship pushes:
 | 0.02 | 0.54 AU |
 | 0.10 | 0.24 AU |
 
-so the starter ship cannot reach Mercury under its own thrust. it gets
-there today only because the arithmetic ignores the well.
+under `a - GM/r²` the starter could not leave the Outpost, nor reach
+Mars at 1.524 AU. only Ganymede and Titan lie outside its 1.72 AU line.
+a ship in orbit falls freely, so a weak drive still spirals out, slowly.
+that is why the well is a ΔV, not a pull.
 
 **what the term buys**: the inner system gates on the drive, not on the
 wallet. a new maneuver tier opens a place, and not a number on a panel.
@@ -329,7 +336,7 @@ sides, so they are the gauge.
 
 ### the order
 
-1. the gravity well. one term, no new subsystem, and it gates the map.
+1. the gravity well, as ΔV. no new subsystem; with fuel it gates the map.
 2. an agent player that hauls cargo on purpose, so the real margin
    becomes measurable. see [sim.md](../backend/docs/sim.md).
 3. fees, set to what that margin carries.
@@ -590,7 +597,7 @@ https://claude.ai/artifact/KSM5fYf1LMe7nY9g2nwn6c.
   money out.
 - **ui:** lowercase mono, paper cards and glass chips on the sky,
   orange for the action, teal for your own ship and plans, red for
-  threat. no portraits: robots, not faces.
+  threat. the crew portraits are little toy robots, not human faces.
 - **the hold is a grid,** diablo 2 style. volume maps to a shape - 1,
   2, 4, 6, 8 → 1×1, 2×1, 2×2, 3×2, 4×2. hull capacity sets the grid:
   the starter's 20 is 5×4. special cells show the hauling classes: tank
@@ -682,11 +689,16 @@ pilots, engineers, etc...
 each crew member should have traits.
 crew effectiveness = member traits compatibility.
 
-**decided:** traits on a few seats - haggler (a better spread), gunner
-(a better hit chance), engineer (less fuel per burn). the crew ages in
-ship time, not galaxy time, so they are the only people who age with
-you. wages are a money sink. the vignette voices can be the crew. no
-portraits.
+**decided:** a crew member is a trait the player buys (the user,
+2026-10-05). the seats: haggler (a better spread), engineer (less fuel
+per burn), pilot (more in-system acceleration), gunner (a better hit
+chance). the gunner can be hired now; its trait waits for the fight.
+the crew ages in ship time, not galaxy time, so they are the only people
+who age with you. wages are a money sink, paid per ship year (the user,
+2026-10-26): a fast leg near light speed is cheap in wages. the vignette
+voices can be the crew. the portraits are little yellow robots, one
+shell colour for the whole crew; a new race later gets a new colour.
+see [phase.4.md](../backend/docs/phase.4.md) step 4.7.
 
 
 ### weapons
