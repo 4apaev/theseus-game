@@ -15,13 +15,26 @@ the current plan: [plan.md](plan.md).
 |    | lane    | session          | repo · branch           | owns                                                  |
 |----|---------|------------------|-------------------------|-------------------------------------------------------|
 | ♻️ | assets  | sam              | theseus · master        | `assets/`, see the [queue](sam/queue.md). model: gpt-6-astra medium, pinned (`log/pin`) while the week is under 90% (the user, 2026-10-07) |
-| ✅ | client  | keeton           | frontend · master       | `frontend/`: items 4, 5, 6 built to the user's picks. staged and new work not committed |
+| ✅ | client  | keeton           | frontend · wiki         | `frontend/`: wiki 1 to 7 built on the `wiki` branch, not committed. waits for review |
 | ✅ | server  | keeton           | backend · master        | `backend/docs/phase.4.md`: the plan is agreed, the first step waits |
 
 `design` finished. the user archives it. the art direction is in [AGENTS.md](AGENTS.md), "the look".
 
 
 ## ✅ client · keeton
+
+- 2026-10-31 05:00, on the user's word ("run with it"), on the frontend `wiki` branch. not committed:
+  - wiki 1 to 7 are built: `#wiki` with tabs rules, goods, stations, fleet, modules, stars. "wiki" on the top line opens it, also in transit. it needs a login (the user); phase 5 has the wiki without a login.
+  - the list at the left, the page at the right, the thing turning on the stage between them. every line and link is an address, `#wiki/goods/water`; the router reads the first part of the hash.
+  - data: the universe. fleet: only the starter hull has numbers; the other 19 show their length. stars: `src/wiki/stars.json`, made once from `data/hygdata_v42.csv`; the mass is the published value. the parser now keeps a module's `effects`.
+  - art: `scripts/icons.py` syncs the approved sky frames to `art/toy/sky/`, the navy cut out. no ship icons yet.
+  - rules: a first text in `src/wiki/rules.md`, for the user's review.
+  - checked: `npm run check` passes (55 unit tests, 19 screen tests with a click test and a memory test).
+  - sam: `toy-3d-sky-paint`, `toy-wiki-icons` and `toy-wiki-spots` are ✅ (queued 04:45). the client does not use them yet.
+  - phase docs: phase 4 step 4.10 (a fit preview by hull); phase 5: the wiki without a login, the wiki's automation (a plan). not committed.
+  - next: the user's review. then wiki 8 (planets: the data design), and the ship icons when sam's are ✅.
+  - asks: the rules text. the wiki's look.
+  - 2026-11-01: commits prepared in the 3 repos, on the user's word. not committed.
 
 - 2026-10-31 04:30, the user picked: 4 the comms way on the grid (their `affinity/comms.png`, near 4b), 5 the flight (their `affinity/flight.1.png` and `flight.2.png`), 6 the fan (6c). 7 not picked yet. not committed:
   - the sketches moved out of frontend to `sketches/client/` (never committed; the user: they do not belong in frontend). `make.mjs` runs from there.
