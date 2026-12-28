@@ -15,8 +15,9 @@ the current plan: [plan.md](plan.md).
 |    | lane    | session          | repo · branch           | owns                                                  |
 |----|---------|------------------|-------------------------|-------------------------------------------------------|
 | ♻️ | assets  | sam              | theseus · master        | `assets/`, see the [queue](sam/queue.md). model: gpt-6-astra medium, pinned (`log/pin`) while the week is under 90% (the user, 2026-10-07) |
-| ✅ | client  | keeton           | frontend · wiki         | `frontend/`: wiki 1 to 7 built on the `wiki` branch, not committed. waits for review |
+| ✅ | client  | keeton           | frontend · wiki         | `frontend/`: wiki 1 to 7 on the `wiki` branch, committed `e212f2d`, pushed. waits for review |
 | ✅ | server  | keeton           | backend · master        | `backend/docs/phase.4.md`: the plan is agreed, the first step waits |
+| ✅ | docs tools | obsidian      | theseus · master        | `.obsidian/`, `.gitignore`: the vault setup. waits for the user to open it |
 
 `design` finished. the user archives it. the art direction is in [AGENTS.md](AGENTS.md), "the look".
 
@@ -34,7 +35,7 @@ the current plan: [plan.md](plan.md).
   - phase docs: phase 4 step 4.10 (a fit preview by hull); phase 5: the wiki without a login, the wiki's automation (a plan). not committed.
   - next: the user's review. then wiki 8 (planets: the data design), and the ship icons when sam's are ✅.
   - asks: the rules text. the wiki's look.
-  - 2026-11-01: commits prepared in the 3 repos, on the user's word. not committed.
+  - 2026-11-01: committed in the 3 repos.
 
 - 2026-10-31 04:30, the user picked: 4 the comms way on the grid (their `affinity/comms.png`, near 4b), 5 the flight (their `affinity/flight.1.png` and `flight.2.png`), 6 the fan (6c). 7 not picked yet. not committed:
   - the sketches moved out of frontend to `sketches/client/` (never committed; the user: they do not belong in frontend). `make.mjs` runs from there.
@@ -136,6 +137,11 @@ the current plan: [plan.md](plan.md).
 
 ## ✅ assets · sam
 
+- 2026-12-29, the user's review:
+  - `toy-ships-redo`: keep the new ships. the police colours are right: a white base, green details.
+  - `toy-crew-robots`, `toy-wiki-icons`: approved.
+  - `toy-3d-sky-paint`, `toy-wiki-spots`: no word yet.
+  - sam is on the free tier now. no new open jobs until the user decides who does the art: `kick.py` starts codex with the models of the paid plan.
 - 2026-10-26: the user approves `toy-sky-reset`: the models must look very close to the frames. queued ✳️ toy-3d-sky-reset. the client switches to the new sky models when they land (keeton).
 - 2026-10-26, the user's review, relayed by keeton: the crew goes with the little robots; 4 ships miss (liner, courier, raider, police cutter); the planets of `toy-sky-rich` drift to realism: a style reset. new jobs ✳️: toy-crew-robots, toy-ships-redo, toy-sky-reset. `style.md`: the crew block (robots, an anchor sheet) and the sky block (a detail budget, a check beside 2 approved icons).
 - 2026-10-26: the queue's new legend (✳️ open, ❎ dropped) is in `kick.py`, `brief/collect.py` and `AGENTS.md` too. before, kick started sam only on ❎.
@@ -148,6 +154,10 @@ the current plan: [plan.md](plan.md).
 
 ## ✅ server · keeton
 
+- 2026-12-29, the user: the focus is the backend and the infra now.
+  - the dev deps are up, the lock file matches. new scripts: `npm run up`, `npm run down`.
+  - checked: lint, types, 374 unit tests, 44 integration tests. smoke not run.
+  - next: the user picks the first step of phase 4.
 - 2026-10-26, with the user: the phase 4 plan is agreed and written in `backend/docs/phase.4.md` (not committed). phase 4 = the game track (4.3 to 4.8) and the client track (4.1, 4.2, 4.9 new: the sender's handle, the ship's skin). deploy, external login, the admin board and the wire spike are phase 5.
   - decided: the well as Δv; fuel in the drive's tank; wages per ship year; the gunner hired now; the agent on Claude Haiku 5.5 behind a seam; numbers on the wire, no shared package; phase 3 closed light (3.7 → 4.1, 3.8 any time).
   - shared docs updated on the user's word: `game.md` (the well as Δv, the outpost at 1.0 AU, the crew seats, wages and robot portraits), `backend/docs/phase.3.md` (the 3.7, 3.8 rows).
@@ -155,6 +165,16 @@ the current plan: [plan.md](plan.md).
 - 2026-10-05: the user asked for a real phase 4. `docs/phase.4.md` is rewritten, uncommitted. no code.
 - next: the user's review. the open calls are in the doc; the first is 4.3's well (the term as written strands the starter).
 - asks: stale facts in shared docs, for the user: game.md's well table puts the outpost at 1.336 AU (systems.js: 1.0); game.md's crew says "no portraits".
+
+
+## ✅ docs tools · obsidian
+
+- 2026-11-16, on the user's word: obsidian opens the whole repo as a vault. not committed:
+  - `.obsidian/app.json`: standard markdown links, relative paths. `node_modules`, `frontend/dist`, `assets/` and `sketches/` stay out of search and graph.
+  - `.gitignore`: `.obsidian/` is local only.
+  - no connector and no plugin: a session reads and writes the `.md` files as before.
+  - next: the user opens the `theseus` folder as a vault.
+  - asks: none.
 
 
 ## brief for a new session

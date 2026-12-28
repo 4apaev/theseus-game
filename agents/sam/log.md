@@ -59,3 +59,17 @@
 2026-10-07 07:47 · done: toy-stations-kits-a, toy-stations-kits-b, toy-stations-kits-c, toy-icarus · checked: seven successful builds, 57 exports, station roles and triangle limits, four berths per station kit, hotspot empties, icarus beam metadata, transparent sprites, seven concept comparisons and rear views. the models have less detail than the concepts. left: none. all jobs wait for user review.
 
 2026-10-25 04:29 · done: toy-crew-creatures, toy-sky-rich · 16 crew concepts in four directions; 13 sky concepts; 1024 px exports, prompts and 256 px review sheets. checked file counts, image sizes and style blocks. crew source cells are about 600 px; some highlights still look shiny. left: no open jobs. both jobs wait for user review; sky models and 512 px sprites follow that review.
+
+2026-10-26 06:23 · done: toy-crew-robots; checked eight 1024 px portraits and the approved robot anchor; saved the 256 px review sheet. left: toy-3d-sky-reset ♻️; prepared 13 model builds from the approved reset frames, sprites and a comparison tool. 15 sources pass syntax checks. the external builds and visual checks remain.
+
+2026-10-26 06:26 · done: none. left: toy-3d-sky-reset ♻️. checked ten model previews against the approved frames. fixed polygon index handling for three failed builds. revised shadow boundaries, sphere silhouettes, flare depth, ring faces, ice bands and framing. 14 sources pass syntax checks; 13 external rebuilds wait in builds.txt. visual review remains.
+
+2026-10-26 07:20 · done: none. left: toy-3d-sky-reset ♻️. checked all 13 successful builds, triangle limits, transparent 512 px sprites and the frame comparison sheet. the visual check failed: straight bands, broken patches and small flares. revised band curvature, patch spacing and subdivision, crater depth and flare geometry. 14 sources pass syntax checks; 13 external rebuilds wait. visual review remains.
+
+2026-10-26 07:22 · done: none. left: toy-3d-sky-reset ⛔. reviewed the third build batch and all 13 frame/model pairs. all scripts exit 0; triangle limits and 512 px transparent sprites pass. visual comparison fails on bands, craters, patches and flares. stopped at the three-build limit; defects in assets/blender/toy/sky-reset/readme.md. no open jobs remain.
+
+2026-10-31 05:26 · done: toy-wiki-spots; six 1600 × 900 pictures, prompts and a review sheet. left: toy-3d-sky-paint ♻️ and toy-wiki-icons ♻️; 13 sky builds and one 32-icon build wait in builds.txt. 18 sources pass syntax checks. sphere radius, face direction, 1984 triangles per sky model and 13 texture checks pass. external builds and visual review remain.
+
+2026-10-31 06:04 · done: none. left: toy-3d-sky-paint and toy-wiki-icons ♻️. the first builds exited 0, but checks found a missing unlit extension and clipped icon outlines. fixed the sky material nodes and outline offsets under object scale. two scripts pass syntax checks; fourteen second builds wait for the external runner. visual review remains.
+
+2026-10-31 06:38 · done: toy-3d-sky-paint, toy-wiki-icons. checked fourteen successful second builds, thirteen front view comparisons, packed unlit textures, 1984 triangles per sky model, thirteen transparent sprites and 32 wiki icons. removed the resolved problem notes. review sheets are in agents/sam/scratch/. left: none. both jobs wait for user review.
