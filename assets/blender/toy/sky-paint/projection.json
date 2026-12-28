@@ -1,0 +1,67 @@
+{
+    "moon-cratered": [
+        512,
+        501,
+        357
+    ],
+    "moon-lumpy": [
+        512,
+        502,
+        369
+    ],
+    "planet-desert": [
+        512,
+        506,
+        355
+    ],
+    "planet-gas-giant": [
+        511,
+        498,
+        369
+    ],
+    "planet-ice": [
+        511,
+        503,
+        362
+    ],
+    "planet-lava": [
+        512,
+        504,
+        386
+    ],
+    "planet-ocean": [
+        512,
+        505,
+        369
+    ],
+    "planet-ringed-giant": [
+        513,
+        498,
+        320
+    ],
+    "planet-rocky": [
+        514,
+        511,
+        365
+    ],
+    "star-blue": [
+        509,
+        493,
+        266
+    ],
+    "star-orange": [
+        502,
+        497,
+        293
+    ],
+    "star-red": [
+        511,
+        510,
+        293
+    ],
+    "star-yellow": [
+        512,
+        500,
+        277
+    ]
+}
