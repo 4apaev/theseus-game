@@ -21,3 +21,6 @@ assets/**/sources/
 assets/**/studies/
 assets/**/validation.json
 assets/**/preview-layout.json
+
+# obsidian vault settings: local only
+.obsidian/
