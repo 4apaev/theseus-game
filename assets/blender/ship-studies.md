@@ -1,5 +1,7 @@
 # ship studies / second lives
 
+archived on 2026-12-29: git history holds the models and the scripts.
+
 seven original low-poly blender models, with solid-color materials and transparent
 renders. these are asset studies, not yet replacements in the game's hull catalog.
 

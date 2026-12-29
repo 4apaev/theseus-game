@@ -1,5 +1,8 @@
 # painted fleet
 
+archived on 2026-12-29: git history holds the models and the scripts. the
+toy models still follow the names in "one mesh per material".
+
 ships, robots, containers and modules after the painted miniatures in
 `../../../sketches`. `scripts/build-painted-fleet.py` builds them all.
 
@@ -86,6 +89,6 @@ add `--only <model>` or `--only modules` to build one part, and
 `--no-render` to skip the previews. the whole set builds in about 10 s.
 
 the materials, the parts, the merge, the export and the previews are in
-`scripts/paintkit.py`, shared with the [hangar fleet](../hangar/readme.md).
+`scripts/paintkit.py`, shared with the hangar fleet.
 
 coordinates: blender z up, bow +x; glb y up, bow +x.
