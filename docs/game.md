@@ -75,7 +75,7 @@ const STARTER_SHIP = {
 
 produce/consume triangle - every station exports one good cheap (`↑ produces`)
 and craves another (`↓ consumes`), so profitable routes exist in every direction.
-lives in code: [`@theseus/domain` universe.js](../backend/packages/domain/readme.md).
+lives in code: [`@theseus/domain` universe.js](https://github.com/4apaev/theseus-backend/blob/master/packages/domain/readme.md).
 
 goods: `ore` / `grain` / `spice` - each with `price_base` and `elasticity`;
 prices float on supply & demand (`price(base, stock, target, elasticity)`),
@@ -93,7 +93,7 @@ routes at 0.6c: sol ↔ alpha `143s`, alpha ↔ barnards `197s`, sol ↔ barnard
 player-to-player markets, ship upgrades, npc fleets, complex auth,
 multiple currencies.
 
-steps + status live in [phase.1.md](../backend/docs/phase.1.md), current work in [progress.md](../backend/docs/progress.md).
+steps + status live in [phase.1.md](old/phase.1.md), current work in [progress.md](old/progress.md).
 
 
 ideas - phase 2+
@@ -113,7 +113,7 @@ every saturn/jupiter moon big enough needs a station
 **built ✔** - `sol.outpost` is the gateway, plus Mercury Deep, Venus Lab,
 Mars Hub, Ganymede Yards and Titan Ring. an in-system route caps the ship
 at 24 km/s, so a short hop still takes game time. see
-[progress.md](../backend/docs/progress.md). more moons stay an idea.
+[progress.md](old/progress.md). more moons stay an idea.
 
 ### consume/produce
 station can consume/produce more then one good,
@@ -135,11 +135,11 @@ not only goods, but also services like:
 
 ### more economy
 
-scheduled - see [phase.2.md](../backend/docs/phase.2.md) step 2.1.
+scheduled - see [phase.2.md](old/phase.2.md) step 2.1.
 
 ### universe growth
 `Universe.path(from, to)` dijkstra routing - scheduled, see
-[phase.2.md](../backend/docs/phase.2.md) step 2.4. the stations are built. the routing is
+[phase.2.md](old/phase.2.md) step 2.4. the stations are built. the routing is
 not.
 
 
@@ -150,7 +150,7 @@ theseus right now doesn't fell like a game, more like a simulation, (which is ok
 in order to feel like a real game it need a good balance.
 after most of the mechanics are implemented, the balance phase should be planed.
 
-**scheduled** - see [phase.4.md](../backend/docs/phase.4.md) step 4.11. the sim measures
+**scheduled** - see [phase.4.md](phase.4.md) step 4.8. the sim measures
 it, and an agent player gates it: the dice never haul cargo on purpose,
 so every run today measures the dice and not the game.
 
@@ -209,7 +209,7 @@ let player decide about:
 - fuel / mass calculation
 
 **the brachistochrone trajectory model - scheduled**, see
-[phase.3.md](../backend/docs/phase.3.md) step 3.5, in-system travel only. the fuller
+[phase.3.md](old/phase.3.md) step 3.5, in-system travel only. the fuller
 vision here - player-controlled burns, fuel mass, cargo weight - stays
 an idea, not scheduled (see phase.3.md's "explicitly out"). the player-controlled
 burns are now designed, in "the flight" below.
@@ -226,7 +226,7 @@ address in the game.
 difference of the orbit speeds, `v(r) = √(GM/r)`: a leg adds
 `|v(from) - v(to)|`. for these orbits that is within 5% of a hohmann
 transfer. fuel (phase 4, step 4.6) prices the ΔV, and the tank sets
-what is impossible. see [phase.4.md](../backend/docs/phase.4.md) step 4.3
+what is impossible. see [phase.4.md](phase.4.md) step 4.3
 and [ΔV.md](ΔV.md) for the numbers.
 
 the first idea was an effective acceleration of `a - GM/r²`. it treats a
@@ -338,7 +338,7 @@ sides, so they are the gauge.
 
 1. the gravity well, as ΔV. no new subsystem; with fuel it gates the map.
 2. an agent player that hauls cargo on purpose, so the real margin
-   becomes measurable. see [sim.md](../backend/docs/sim.md).
+   becomes measurable. see [sim.md](sim.md).
 3. fees, set to what that margin carries.
 4. the hauling classes - a hull declares which `form` it carries. the
    forms are already on every good.
@@ -428,7 +428,7 @@ grows with Δv by the rocket equation, with an exhaust velocity tuned so
 a normal trip costs a normal amount. a dodge on top then costs dearly,
 with no special rule. the true rocket equation at 0.6c breaks the
 setting - the beam below is the reason in the fiction. the tuning goes
-to [phase.4.md](../backend/docs/phase.4.md) step 4.11.
+to [phase.4.md](phase.4.md) step 4.8.
 
 **what the model needs:**
 1. coordinates - star x, y, z from the HYG file, and a station orbit
@@ -549,7 +549,7 @@ open: the standing-order defaults.
   there, on a leg inside it, or on a leg to or from it. the feed
   already filters station chat by who is docked, and this is the same
   filter one level up. it also fixes `traffic`, which returns every
-  ship ever (see [tech.debt.md](../backend/docs/tech.debt.md)).
+  ship ever (see [tech.debt.md](https://github.com/4apaev/theseus-backend/blob/dabac46/docs/tech.debt.md)).
 - **v2, with coordinates:** sensor ranges, heat, radar.
 
 
@@ -665,9 +665,9 @@ but still with delay, no instant / immediate message transfer.
 btw, player should be able to see other players at least in same station
 
 - ship traffic visible, publishing travel manifests - done ✔, see
-  [phase.2.md](../backend/docs/phase.2.md) steps 2.3 and 2.4. switching off a ship's
-  transponder stays open, see [permissions.md](../backend/docs/permissions.md).
-- the `ansible` device itself - scheduled, see [phase.3.md](../backend/docs/phase.3.md)
+  [phase.2.md](old/phase.2.md) steps 2.3 and 2.4. switching off a ship's
+  transponder stays open, see [permissions.md](permissions.md).
+- the `ansible` device itself - scheduled, see [phase.3.md](old/phase.3.md)
   step 3.4
 - player should be able to trade with other players - still an idea, not
   scheduled (phase 1 explicitly kept player-to-player markets out)
@@ -678,7 +678,7 @@ every new ship gets a random name
 or like item nameing in diablo
 or random words, up to 3,4 words for a name
 
-**done ✔** - see [phase.3.md](../backend/docs/phase.3.md) step 3.1. [progress.md](../backend/docs/progress.md).
+**done ✔** - see [phase.3.md](old/phase.3.md) step 3.1. [progress.md](old/progress.md).
 
 
 ### crew
@@ -698,7 +698,7 @@ who age with you. wages are a money sink, paid per ship year (the user,
 2026-10-26): a fast leg near light speed is cheap in wages. the vignette
 voices can be the crew. the portraits are little yellow robots, one
 shell colour for the whole crew; a new race later gets a new colour.
-see [phase.4.md](../backend/docs/phase.4.md) step 4.7.
+see [phase.4.md](phase.4.md) step 4.7.
 
 
 ### weapons
@@ -770,7 +770,7 @@ rig system, not permanent stat purchases. packaged modules are
 market goods which can be bought, transported and resold; installation
 checks hull slots, rates, power and whether the work may happen
 in transit or requires port. the mechanics are designed in
-[modules.md](../backend/docs/modules.md) and scheduled as [phase 3](../backend/docs/phase.3.md) step 3.3.
+[modules.md](modules.md) and scheduled as [phase 3](old/phase.3.md) step 3.3.
 
 full ship classes and buying new hulls remain later work. phase 3 gives
 the existing starter ship a hull profile so compatibility rules are

@@ -13,7 +13,7 @@ for it.
 
 this doc holds the numbers behind [game.md](game.md)'s "ΔV mechanics",
 "the gravity well" and "the flight", and behind
-[phase.4.md](../backend/docs/phase.4.md) steps 4.3 and 4.6. the numbers
+[phase.4.md](phase.4.md) steps 4.3 and 4.6. the numbers
 use `packages/domain`: `legTime()`, `SUBLIGHT` and the orbit radii in
 `systems.js`. [diagrams/dv.py](diagrams/dv.py) draws the diagrams from
 the formulas at the end.

@@ -32,7 +32,7 @@ this repo holds the shared art and docs.
 each code repo has its own git and its own rules.
 
 - `assets/` - art, blender sources, renders. git LFS tracks the binaries, see `.gitattributes`.
-- `docs/` - game design, shared by the backend and the frontend.
+- `docs/` - all the docs of the 3 repos. [readme](docs/readme.md) is the index, `docs/old/` the finished work.
 - `backend/` - [4apaev/theseus-backend](https://github.com/4apaev/theseus-backend), rules in [backend](backend/.claude/CLAUDE.md).
 - `frontend/` - [4apaev/theseus-front](https://github.com/4apaev/theseus-front), rules in [frontend](frontend/.claude/CLAUDE.md).
 - `sketches/` - reference art, mostly downloaded. never commit it.
@@ -40,7 +40,9 @@ each code repo has its own git and its own rules.
 `.gitignore` excludes `backend/`, `frontend/` and `sketches/`.
 never run `git clean -x` here: it deletes the code repos.
 
-docs that follow the code (`progress.md`, `phase.*.md`, `tech.debt.md`) stay in their code repo.
+a code repo holds only a short `readme.md` and the readmes next to its code.
+every other doc goes to `docs/`. link to it with a full github link.
+tasks, tech debt and ideas go to the [task board](http://kobi.lan:3456/projects/2/12), not to a file.
 
 
 ## Sessions
@@ -87,9 +89,7 @@ don't mess with this style!
 
 ## Docs
 
+- [the index](docs/readme.md) - every doc, one line each
 - [game](docs/game.md) - the design, "the look" included
-- [screens brief](docs/screens.brief.md) and its [screens](docs/screens.html)
-- [client architecture](docs/architecture.client.md)
-- [client style guide](frontend/docs/guide.md)
-- [backend progress](backend/docs/progress.md)
-- [The Theory of Interstellar Trade](docs/The.Theory.of.Interstellar.Trade.md)
+- [phase 4](docs/phase.4.md) - the current plan
+- [client](docs/client.md) and its [style guide](docs/client.guide.md)

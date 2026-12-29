@@ -27,7 +27,7 @@ keeton (claude) owns the client code. sam (codex) owns the art; his rules are in
 ## layout
 
 - `assets/` - art, blender sources, renders. git LFS tracks the binaries.
-- `docs/` - game design and client architecture, shared by all repos.
+- `docs/` - all the docs, shared by all repos.
 - `data/` - the HYG star catalogue.
 - `frontend/` - the client, a separate repo: vite, lit, three.js, typescript.
 - `backend/` - the server, a separate repo. read only.
@@ -36,8 +36,8 @@ keeton (claude) owns the client code. sam (codex) owns the art; his rules are in
 ## docs
 
 - [game design](docs/game.md) - the rules, the economy, "the look"
-- [client architecture](docs/architecture.client.md) - layers, the loop, the world, with diagrams
+- [the index](docs/readme.md) - every doc, one line each
+- [client](docs/client.md) - layers, the loop, the transport, the places
 - [screens brief](docs/screens.brief.md) - what each screen shows
-- [client style guide](frontend/docs/guide.md) - html, css and type rules
-- [client transport](frontend/docs/transport.md) - how the client talks to the gateway
-- [backend progress](backend/docs/progress.md) - server steps and decisions, read only
+- [client style guide](docs/client.guide.md) - html, css and type rules
+- [phase 4](docs/phase.4.md) - the current plan of the server

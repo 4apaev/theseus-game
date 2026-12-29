@@ -86,7 +86,7 @@ both theorems are, as the abstract admits, "useless but true."
 ### why theseus cares
 
 - `years_abs = d / v` and `years_rel = years_abs · √(1 − v²)` -
-  [`@theseus/domain` trade.js](../backend/packages/domain/readme.md) implements both;
+  [`@theseus/domain` trade.js](https://github.com/4apaev/theseus-backend/blob/master/packages/domain/readme.md) implements both;
   the ui may show ship time as flavor, but all pricing uses `years_abs`
 - `capitalCost(principal, rate, years_abs)` - the first theorem in code:
   a trade run only profits if the station price gap beats it

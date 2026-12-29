@@ -9,7 +9,7 @@ the project grew past the point where the types gap is comfortable.
 
 decision: none yet.
 
-close the gap in place first [phase 3](phase.3.md) step 3.8,
+close the gap in place first [phase 3](old/phase.3.md) step 3.8,
 jsdoc + `checkJs`, revisit `ts` after that step lands.
 
 `go` is set aside, not planned.

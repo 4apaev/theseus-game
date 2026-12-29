@@ -2,9 +2,9 @@ deploy
 ================================================
 
 what it takes to run theseus for other people, and what the bill looks
-like. sizing comes from the measured numbers in [sim.md](../backend/docs/sim.md).
+like. sizing comes from the measured numbers in [sim.md](sim.md).
 
-nothing here is built yet. `docs/tech.debt.md` tracks the gaps.
+nothing here is built yet. the gaps are listed below.
 
 
 what has to run
@@ -46,7 +46,7 @@ the gaps that block a deploy
 6. **secrets in `.env`.** `JWT_SECRET` and the postgres password ship in
    plain text.
 
-`market.ships` never replays (see [progress.md](../backend/docs/progress.md)), so a lost
+`market.ships` never replays (see [progress.md](old/progress.md)), so a lost
 postgres is a lost game even with kafka intact. backups are not optional.
 
 

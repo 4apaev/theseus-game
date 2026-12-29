@@ -2,7 +2,7 @@ plan · sam and keet
 ================
 
 goal: the painted client, port first, on a fixture.
-the order comes from [architecture.client.md](../docs/architecture.client.md).
+the order comes from [client.md](../docs/client.md).
 
 
 ## who does what
@@ -21,7 +21,7 @@ the order comes from [architecture.client.md](../docs/architecture.client.md).
 
 ## the steps
 
-the client steps, A to H, are in [frontend/docs/plan.md](../frontend/docs/plan.md).
+the client steps, A to H, are in [client.plan.md](../docs/old/client.plan.md).
 done before it: the skeleton, fixture mode, the sync script, `world/` and the port.
 sam's jobs for each stage are at the end of that file.
 
